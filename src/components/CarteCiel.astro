@@ -1,8 +1,10 @@
 ---
 // ─────────────────────────────────────────────────────────────
 // Une carte du ciel : un projet présenté comme une carte illustrée.
-// Face avant : numéro, image en arche, médaillon de lune, nom.
-// Dos : description, rôle, technos et lien.
+// Face avant : numéro, image, médaillon de lune, nom.
+//   - un site web s'affiche dans un mini navigateur
+//   - une création s'affiche en polaroid, légèrement inclinée
+// Dos : description, rôle, technos et liens.
 // Elle se retourne au survol (souris), au toucher (mobile)
 // et quand on y entre au clavier (Tab).
 // ─────────────────────────────────────────────────────────────
@@ -26,7 +28,7 @@ const slug = projet.id.split('/').slice(1).join('/');
 // Chaque carte a sa phase de lune : un cycle complet toutes les 8 cartes
 const phase = (((numero - 1) % 7) + 1) / 8;
 
-// Partie de l'image visible dans l'arche
+// Partie de l'image visible dans le cadre
 const cadrages = {
   haut: 'object-top',
   centre: 'object-center',
@@ -34,6 +36,9 @@ const cadrages = {
   gauche: 'object-left',
   droite: 'object-right',
 } as const;
+
+// Légère inclinaison des polaroids, qui alterne d'une carte à l'autre
+const inclinaison = numero % 2 === 0 ? 'rotate-2' : '-rotate-3';
 ---
 
 <li data-categorie={p.categorie} class="carte-ciel group/carte relative shrink-0 snap-center perspective-[1200px] transition-opacity duration-500">
@@ -41,25 +46,46 @@ const cadrages = {
     class="relative aspect-[216/372] w-full transition-transform duration-700 ease-out transform-3d group-hover/carte:-translate-y-3 group-hover/carte:rotate-y-180 group-focus-within/carte:rotate-y-180 group-data-retournee/carte:rotate-y-180"
   >
     <!-- ── Face avant ── -->
-    <div class="absolute inset-0 flex flex-col items-center overflow-hidden rounded-2xl border border-lavande/70 bg-linear-to-b from-[#221c35] to-[#1a1629] px-5 pt-4 pb-5 text-center shadow-flottant backface-hidden">
+    <div class="absolute inset-0 flex flex-col items-center overflow-hidden rounded-2xl border border-lavande/70 bg-linear-to-b from-[#221c35] to-[#1a1629] px-4 pt-4 pb-5 text-center shadow-flottant backface-hidden">
       <span aria-hidden="true" class="pointer-events-none absolute inset-[7px] rounded-[10px] border border-or/30"></span>
 
       <span class="font-serif text-sm tracking-[0.2em] text-or" aria-hidden="true">{enRomain(numero)}</span>
 
-      <!-- L'image dans sa fenêtre en arche -->
-      <div class="mt-2 aspect-[176/180] w-full overflow-hidden rounded-t-full rounded-b-md border border-or/35">
-        <Image
-          src={p.couverture}
-          alt=""
-          widths={[240, 480]}
-          sizes="240px"
-          class:list={['size-full object-cover transition-transform duration-700 group-hover/carte:scale-105', cadrages[p.cadrage]]}
-        />
-      </div>
+      {
+        p.categorie === 'site' ? (
+          // Un site : la capture dans un mini navigateur
+          <div class="mt-3 w-full overflow-hidden rounded-lg border border-bordure bg-[#1f1a30] shadow-[0_8px_18px_-6px_rgba(0,0,0,0.6)]">
+            <div aria-hidden="true" class="flex h-4 items-center gap-1 bg-surface-haute px-2">
+              <span class="size-[5px] rounded-full bg-lavande" />
+              <span class="size-[5px] rounded-full bg-bordure" />
+              <span class="size-[5px] rounded-full bg-bordure" />
+            </div>
+            <Image
+              src={p.couverture}
+              alt=""
+              widths={[240, 480]}
+              sizes="240px"
+              class:list={['aspect-[184/140] w-full object-cover transition-transform duration-700 group-hover/carte:scale-105', cadrages[p.cadrage]]}
+            />
+          </div>
+        ) : (
+          // Une création : un polaroid avec son ruban adhésif
+          <div class:list={['relative mt-3 w-[78%] bg-[#f3efe6] p-1.5 pb-4 shadow-[0_10px_20px_-6px_rgba(0,0,0,0.6)]', inclinaison]}>
+            <span aria-hidden="true" class="absolute -top-2 left-1/2 h-3.5 w-12 -translate-x-1/2 rotate-2 bg-[#e6dcc4]/85" />
+            <Image
+              src={p.couverture}
+              alt=""
+              widths={[240, 480]}
+              sizes="200px"
+              class:list={['aspect-square w-full object-cover', cadrages[p.cadrage]]}
+            />
+          </div>
+        )
+      }
 
       <!-- Le médaillon de lune -->
-      <span aria-hidden="true" class="relative -mt-6 flex size-12 items-center justify-center rounded-full border border-or/55 bg-nuit shadow-[0_0_16px_rgba(209,196,233,0.35)]">
-        <svg viewBox="-4 -4 108 108" class="size-7 drop-shadow-[0_0_5px_rgba(248,247,252,0.8)]">
+      <span aria-hidden="true" class="relative z-10 -mt-5 flex size-11 items-center justify-center rounded-full border border-or/55 bg-nuit shadow-[0_0_16px_rgba(209,196,233,0.35)]">
+        <svg viewBox="-4 -4 108 108" class="size-6 drop-shadow-[0_0_5px_rgba(248,247,252,0.8)]">
           <circle cx="50" cy="50" r="50" fill="#1b1729" stroke="#b8a9cb" stroke-width="4"></circle>
           <path d={formeEclairee(phase)} fill="#f8f7fc"></path>
         </svg>
@@ -71,8 +97,8 @@ const cadrages = {
       </p>
       <span aria-hidden="true" class="mt-2 text-xs text-or/70">✦</span>
 
-      <!-- Bouton invisible qui couvre la carte : le toucher la retourne -->
-      <button type="button" data-retourner data-fiche={`#projet-${slug}`} aria-expanded="false" class="absolute inset-0 cursor-pointer rounded-2xl">
+      <!-- Bouton invisible qui couvre la carte : clic = fiche, toucher = retourner -->
+      <button type="button" data-retourner data-fiche={`#projet-${slug}`} aria-expanded="false" class="absolute inset-0 z-20 cursor-pointer rounded-2xl">
         <span class="sr-only">{textes.retourner} : {p.titre}</span>
       </button>
     </div>
@@ -96,6 +122,7 @@ const cadrages = {
           )
         }
       </ul>
+
       <!-- Les boutons : la fiche détaillée (phase suivante) et le site en ligne -->
       <div class="relative z-10 mt-auto flex items-center gap-2">
         <a

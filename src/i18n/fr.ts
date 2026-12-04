@@ -92,6 +92,7 @@ histoire: {
     filtreLabel: 'Filtrer les projets',
     categories: { site: 'Site web', creation: 'Création' },
     retourner: 'Retourner la carte',
+    voirFiche: 'Voir la fiche',
     voirSite: 'Voir le site',
     nouvelOnglet: 'ouvre un nouvel onglet',
   },
@@ -108,6 +109,72 @@ histoire: {
     suivant: 'Projet suivant',
     images: 'Images du projet',
     afficherImage: 'Afficher l’image',
+    voirFiche: 'Voir la fiche',
+  },
+  // À coller dans src/i18n/fr.ts, juste avant « navigation: { »
+  // Phase 06 · Parcours
+  // Une entrée par étape, de la plus ancienne à la plus récente.
+  // « details » est facultatif : des lignes supplémentaires dans la page de carnet.
+  parcours: {
+    journal: 'Journal d’observation',
+    titre: 'Mon parcours',
+    cv: 'Télécharger mon CV',
+    cvFichier: 'PDF',
+    choisir: 'Choisir une étape',
+    aujourdhui: 'aujourd’hui ✦',
+    etapes: [
+      {
+        annee: '2017',
+        dates: '2017 — 2019',
+        titre: 'Licence LEA',
+        lieu: 'Aix-Marseille Université',
+        description: 'Deux années de langues étrangères appliquées, anglais et japonais, qui m’ont permis d’acquérir les bases du japonais.',
+        details: [],
+      },
+      {
+        annee: '2019',
+        dates: '2019 — 2020',
+        titre: 'Animatrice périscolaire',
+        lieu: 'Synergie Family',
+        description: 'Une année auprès d’enfants de maternelle : imaginer des activités et les adapter aux capacités de chacun.',
+        details: [],
+      },
+      {
+        annee: '2020',
+        dates: '2020 — 2022',
+        titre: 'Licence AES',
+        lieu: 'Aix-Marseille Université',
+        description: 'Administration économique et sociale, avec une spécialisation dans la gestion de PME.',
+        details: [],
+      },
+      {
+        annee: '2023',
+        dates: 'Novembre 2023 — Février 2025',
+        titre: 'Web@cadémie',
+        lieu: 'Epitech',
+        description: 'Une première année de projets dans plusieurs langages : mes premiers pas dans le développement web.',
+        details: [],
+      },
+      {
+        annee: '2025',
+        dates: 'Juin 2025 — Octobre 2026',
+        titre: 'Développeuse full-stack',
+        lieu: 'L’Atelier de La Plateforme · en intérim avec Eureka',
+        description: 'J’intègre la formation CDPI de La Plateforme et je développe en parallèle des projets pour l’entreprise de l’école.',
+        details: [{ label: 'Formation', texte: 'Développeur Web et Web Mobile (DWWM) (titre RNCP)' }],
+      },
+      {
+        annee: '2026',
+        dates: 'Novembre 2026 — Septembre 2027',
+        titre: 'Développeuse full-stack en alternance',
+        lieu: 'La Forge · salariée de L’Atelier de La Plateforme',
+        description: 'Une agence web qui crée des sites, de la vitrine à l’e-commerce.',
+        details: [
+          { label: 'Poste', texte: 'Sites vitrines en Astro, sites WordPress et Shopify, et recherche d’une solution e-commerce plus simple que WordPress.' },
+          { label: 'Formation', texte: 'Concepteur Développeur Applications (CDA) , en alternance.' },
+        ],
+      },
+    ],
   },
 };
 

@@ -10,6 +10,7 @@ import Histoire from '../components/section/Histoire.astro';
 import Competences from '../components/section/Competences.astro';
 import Projets from '../components/section/Projets.astro';
 import FicheProjet from '../components/section/FicheProjet.astro';
+import Parcours from '../components/section/Parcours.astro';
 import { traductions, type Langue } from '../i18n/utils';
 
 interface Props {
@@ -20,7 +21,7 @@ const { langue } = Astro.props;
 const t = traductions(langue);
 
 // Les sections encore vides : on les remplacera une par une par leur vrai composant
-const aRemplir = ['parcours', 'contact', 'fin'] as const;
+const aRemplir = ['contact', 'fin'] as const;
 const total = aRemplir.length + 5;
 ---
 
@@ -34,7 +35,7 @@ const total = aRemplir.length + 5;
     <Competences langue={langue} numero={3} total={total} />
     <Projets langue={langue} numero={4} total={total} />
     <FicheProjet langue={langue} numero={5} total={total} />
-
+    <Parcours langue={langue} numero={6} total={total} />
     {
       aRemplir.map((id, index) => (
         <Phase id={id} numero={index + 6} total={total} lune={t.phases[id].lune} titre={t.phases[id].titre}>
