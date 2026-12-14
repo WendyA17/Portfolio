@@ -170,6 +170,30 @@ histoire: {
       },
     ],
   },
+  contact: {
+    journal: 'Observation log',
+    titre: 'Let’s create something under the same sky.',
+    intro: 'A project, a question, or simply want to chat? Write to me, I’ll be happy to reply.',
+    etiquette: 'Get in touch',
+    ecrire: 'Write',
+    copier: 'Copy',
+    copie: 'copied ✦',
+    copieAnnonce: 'Email address copied',
+    nouvelOnglet: 'opens in a new tab',
+    autres: 'My other links',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+    cv: 'My résumé',
+  },
+  fin: {
+    titre: 'Thank you for travelling through my lunar cycle.',
+    citation: '“Every twilight carries the promise of a new glow. See you at the next moon for new creations.”',
+    retour: 'Back to the new moon',
+    mentions: 'Legal notice',
+    lienMentions: '/en/mentions-legales',
+    credits: 'Avatar made with Picrew (makowka)',
+    fabrication: 'Built with Astro and Tailwind CSS',
+  },
 };
 
 export default en;

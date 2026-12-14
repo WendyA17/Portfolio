@@ -111,10 +111,6 @@ histoire: {
     afficherImage: 'Afficher l’image',
     voirFiche: 'Voir la fiche',
   },
-  // À coller dans src/i18n/fr.ts, juste avant « navigation: { »
-  // Phase 06 · Parcours
-  // Une entrée par étape, de la plus ancienne à la plus récente.
-  // « details » est facultatif : des lignes supplémentaires dans la page de carnet.
   parcours: {
     journal: 'Journal d’observation',
     titre: 'Mon parcours',
@@ -175,6 +171,30 @@ histoire: {
         ],
       },
     ],
+  },
+  contact: {
+    journal: 'Journal d’observation',
+    titre: 'Créons quelque chose sous le même ciel.',
+    intro: 'Un projet, une question ou simplement envie d’échanger ? Écrivez-moi, je réponds avec plaisir.',
+    etiquette: 'Me contacter',
+    ecrire: 'Écrire',
+    copier: 'Copier',
+    copie: 'copié ✦',
+    copieAnnonce: 'Adresse e-mail copiée',
+    nouvelOnglet: 'ouvre un nouvel onglet',
+    autres: 'Mes autres liens',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+    cv: 'Mon CV',
+  },
+  fin: {
+    titre: 'Merci d’avoir voyagé à travers mon cycle lunaire.',
+    citation: '« Chaque crépuscule porte en lui la promesse d’une nouvelle lueur. Rendez-vous à la prochaine lune pour de nouvelles créations. »',
+    retour: 'Retour à la nouvelle lune',
+    mentions: 'Mentions légales',
+    lienMentions: '/mentions-legales',
+    credits: 'Avatar créé avec Picrew (makowka)',
+    fabrication: 'Fait avec Astro et Tailwind CSS',
   },
 };
 
