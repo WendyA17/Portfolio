@@ -35,7 +35,7 @@ const base = Astro.site ?? Astro.url;
 
     <!-- Indique à Google que cette page existe dans chaque langue -->
     {langues.map((l) => <link rel="alternate" hreflang={l} href={new URL(urlDansLangue(Astro.url, l), base)} />)}
-
+    <slot name="head" />
     <title>{titre}</title>
   </head>
   <body>

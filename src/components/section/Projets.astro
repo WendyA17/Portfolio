@@ -55,6 +55,26 @@ const filtres = ['tous', 'site', 'creation'] as const;
 
       <div class="flex flex-col gap-4 md:items-end">
       <p class="max-w-md text-base text-argent md:text-right">{pr.intro}</p>
+      <div class="flex items-center gap-3">
+      <!-- Les flèches du carrousel (sur mobile, on fait défiler au doigt) -->
+      <div data-fleches class="hidden gap-2 md:flex">
+        <button
+          type="button"
+          data-defiler="-1"
+          aria-label={pr.defilerGauche}
+          class="flex size-10 items-center justify-center rounded-full border border-bordure text-argent transition-colors hover:border-lavande hover:text-lune disabled:pointer-events-none disabled:opacity-30"
+        >
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg>
+        </button>
+        <button
+          type="button"
+          data-defiler="1"
+          aria-label={pr.defilerDroite}
+          class="flex size-10 items-center justify-center rounded-full border border-bordure text-argent transition-colors hover:border-lavande hover:text-lune disabled:pointer-events-none disabled:opacity-30"
+        >
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+        </button>
+      </div>
       <div role="group" aria-label={pr.filtreLabel} class="flex w-fit gap-1 rounded-full border border-bordure bg-nuit/60 p-1 sm:gap-1.5 sm:p-1.5">
         {
           filtres.map((f, i) => (
@@ -72,12 +92,25 @@ const filtres = ['tous', 'site', 'creation'] as const;
         }
       </div>
       </div>
+      </div>
     </div>
 
-    <!-- Les cartes : défilement horizontal sur mobile, grille sur grand écran -->
+    <!-- Les cartes : un carrousel horizontal, sur mobile comme sur ordinateur.
+         Sur ordinateur, il prend toute la largeur de l'écran :
+         - la 1re carte s'aligne sur le titre (--marge) ;
+         - 5 cartes remplissent exactement la largeur du contenu (3 sur tablette, 4 sur petit écran) ;
+         - s'il y a plus de projets, les suivants dépassent jusqu'au bord de l'écran et on fait défiler.
+         Les bords s'estompent quand d'autres cartes sont cachées de ce côté
+         (variables --fondu-g et --fondu-d, réglées par le script). -->
     <ul
       data-galerie
-      class="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pt-4 pb-6 [scrollbar-width:none] court:pt-2 court:pb-2 *:w-56 md:mx-0 md:grid md:grid-cols-[repeat(auto-fill,minmax(12.5rem,1fr))] md:overflow-visible md:px-0 md:*:w-auto court:md:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]"
+      class="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pt-4 pb-6 [scrollbar-width:none] [mask-image:linear-gradient(to_right,transparent,black_var(--fondu-g,0px),black_calc(100%-var(--fondu-d,0px)),transparent)] *:w-56 [&::-webkit-scrollbar]:hidden court:pt-2 court:pb-2
+        md:[--n:3] lg:[--n:4] xl:[--n:5]
+        md:[--contenu:min(72rem,100vw_-_6rem)]
+        md:[--marge:calc((100vw_-_var(--contenu))/2)]
+        md:[--carte:min(calc((var(--contenu)_-_(var(--n)_-_1)*1.25rem)/var(--n)),13.5rem)] court:md:[--carte:min(calc((var(--contenu)_-_(var(--n)_-_1)*1.25rem)/var(--n)),12rem)]
+        md:[--ecart:calc((var(--contenu)_-_var(--n)*var(--carte))/(var(--n)_-_1))]
+        md:mx-[calc(50%_-_50vw)] md:w-screen md:gap-(--ecart) md:px-(--marge) md:scroll-px-(--marge) md:*:w-(--carte) md:*:snap-start"
     >
       {projets.map((projet, i) => <CarteCiel projet={projet} numero={i + 1} textes={pr} favoris={favoris} />)}
     </ul>
@@ -114,6 +147,46 @@ const filtres = ['tous', 'site', 'creation'] as const;
         const visible = filtre === 'tous' || carte.dataset.categorie === filtre;
         carte.hidden = !visible;
       });
+      // On revient au début du carrousel
+      galerie?.scrollTo({ left: 0 });
+      majCarrousel();
     });
   });
+
+  // ── Le carrousel ──
+  const galerie = document.querySelector<HTMLElement>('[data-galerie]');
+  const fleches = document.querySelectorAll<HTMLButtonElement>('[data-defiler]');
+  const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Active ou grise les flèches, et estompe les bords où des cartes sont cachées
+  function majCarrousel() {
+    if (!galerie) return;
+    const max = galerie.scrollWidth - galerie.clientWidth;
+    const avant = galerie.scrollLeft > 4;
+    const apres = galerie.scrollLeft < max - 4;
+    fleches.forEach((f) => (f.disabled = f.dataset.defiler === '-1' ? !avant : !apres));
+    // Si toutes les cartes tiennent à l'écran, les flèches ne servent à rien : on les cache
+    const groupeFleches = document.querySelector<HTMLElement>('[data-fleches]');
+    if (groupeFleches) groupeFleches.hidden = max <= 4;
+    galerie.style.setProperty('--fondu-g', avant ? '3rem' : '0px');
+    galerie.style.setProperty('--fondu-d', apres ? '3rem' : '0px');
+  }
+
+  // Chaque clic sur une flèche fait défiler de deux cartes
+  fleches.forEach((fleche) => {
+    fleche.addEventListener('click', () => {
+      if (!galerie) return;
+      const carte = galerie.querySelector<HTMLElement>('.carte-ciel:not([hidden])');
+      const ecart = parseFloat(getComputedStyle(galerie).columnGap) || 20;
+      const pas = carte ? carte.offsetWidth + ecart : 240; // largeur d'une carte + l'espace entre deux
+      galerie.scrollBy({
+        left: Number(fleche.dataset.defiler) * pas * 2,
+        behavior: mouvementReduit.matches ? 'auto' : 'smooth',
+      });
+    });
+  });
+
+  galerie?.addEventListener('scroll', majCarrousel, { passive: true });
+  window.addEventListener('resize', majCarrousel);
+  majCarrousel();
 </script>
