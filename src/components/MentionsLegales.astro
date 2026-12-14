@@ -25,6 +25,7 @@ const miseAJour = new Intl.DateTimeFormat(langue, { dateStyle: 'long' }).format(
 const textes = {
   fr: {
     titreOnglet: 'Mentions légales — Wendy Asmatico',
+    description: 'Mentions légales du portfolio de Wendy Asmatico : éditrice, hébergement, propriété intellectuelle et données personnelles.',
     journal: 'Journal d’observation · Annexe',
     titre: 'Mentions légales',
     miseAJour: `Dernière mise à jour : ${miseAJour}`,
@@ -62,6 +63,7 @@ const textes = {
   },
   en: {
     titreOnglet: 'Legal notice — Wendy Asmatico',
+    description: 'Legal notice for Wendy Asmatico’s portfolio: publisher, hosting, intellectual property and personal data.',
     journal: 'Observation log · Appendix',
     titre: 'Legal notice',
     miseAJour: `Last updated: ${miseAJour}`,
@@ -102,10 +104,10 @@ const textes = {
 const t = textes[langue];
 ---
 
-<Layout langue={langue} titre={t.titreOnglet}>
+<Layout langue={langue} titre={t.titreOnglet} description={t.description}>
   <Header langue={langue} />
 
-  <main class="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-10 px-5 pt-32 pb-20 md:px-12">
+  <main id="contenu" class="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-10 px-5 pt-32 pb-20 md:px-12">
     <!-- En-tête -->
     <div class="flex flex-col gap-5">
       <div class="flex items-center gap-4">

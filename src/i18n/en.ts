@@ -3,10 +3,11 @@ import type { Dictionnaire } from './utils';
 // English texts: exactly the same structure as fr.ts
 const en: Dictionnaire = {
   meta: {
-    titre: 'Wendy Asmatico — Creative web developer',
-    description: 'Portfolio of Wendy Asmatico, creative web developer and frontend architect.',
+    titre: 'Wendy Asmatico — Full-stack web developer in Marseille',
+    description: 'Portfolio of Wendy Asmatico, full-stack web developer based in Marseille, France: custom websites with React, Astro, WordPress and Shopify, from design to launch.',
   },
   header: {
+    allerAuContenu: 'Skip to content',
     accueil: 'Wendy Asmatico, back to home',
     collaborer: 'Work with me',
     choixLangue: 'Choose language',

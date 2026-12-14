@@ -11,13 +11,13 @@ lien: https://simcreations.fr
 ordre: 3
 ---
 
-## Le projet
+### Le projet
 
 Un site pour les joueurs des Sims 4 en quête d’inspiration. Des roues, des générateurs
 et d’autres outils proposent des idées et des défis qui influencent la façon de jouer
 et accompagnent chaque partie.
 
-## Les technologies
+### Les technologies
 
 - **Front-end** : l’interface est développée avec React.
 - **Back-end** : Node.js et Express portent toute la logique métier.

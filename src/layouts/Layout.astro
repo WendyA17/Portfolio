@@ -6,7 +6,8 @@ import '@fontsource-variable/caveat';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import CielEtoile from '../components/CielEtoile.astro';
-import { langues, traductions, urlDansLangue, type Langue } from '../i18n/utils';
+import { liens } from '../config';
+import { langues, langueParDefaut, traductions, urlDansLangue, type Langue } from '../i18n/utils';
 
 interface Props {
   langue: Langue;
@@ -15,13 +16,37 @@ interface Props {
   description?: string;
   /** Active le défilement section par section (scroll snap) */
   snap?: boolean;
+  /** Page d'accueil : ajoute ta « carte d'identité » pour Google (données structurées) */
+  accueil?: boolean;
+  /** Demande aux moteurs de recherche de ne pas indexer la page (ex. la 404) */
+  noindex?: boolean;
 }
 
-const { langue, snap = false } = Astro.props;
+const { langue, snap = false, accueil = false, noindex = false } = Astro.props;
 const t = traductions(langue);
 const titre = Astro.props.titre ?? t.meta.titre;
 const description = Astro.props.description ?? t.meta.description;
+
+// ── SEO ──
+// L'adresse du site vient de « site » dans astro.config.mjs
 const base = Astro.site ?? Astro.url;
+const canonique = new URL(Astro.url.pathname, base).href;
+const imagePartage = new URL(`/og-${langue}.jpg`, base).href;
+const localeOG = { fr: 'fr_FR', en: 'en_US' } as const;
+
+// La « carte d'identité » lue par Google : qui tu es, ce que tu fais, où te trouver
+const personne = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Wendy Asmatico',
+  url: new URL(urlDansLangue(Astro.url, langue), base).href,
+  image: imagePartage,
+  jobTitle: langue === 'fr' ? 'Développeuse web full-stack' : 'Full-stack web developer',
+  address: { '@type': 'PostalAddress', addressLocality: 'Marseille', addressCountry: 'FR' },
+  email: `mailto:${liens.email}`,
+  sameAs: [liens.linkedin, liens.github],
+  knowsAbout: ['React', 'Astro', 'Tailwind CSS', 'WordPress', 'Shopify', 'PHP', 'MySQL', 'Figma', 'UI design'],
+};
 ---
 
 <!doctype html>
@@ -29,16 +54,52 @@ const base = Astro.site ?? Astro.url;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Wendy Asmatico" />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#151321" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Indique à Google que cette page existe dans chaque langue -->
-    {langues.map((l) => <link rel="alternate" hreflang={l} href={new URL(urlDansLangue(Astro.url, l), base)} />)}
+    {
+      !noindex && (
+        <>
+          <!-- L'adresse officielle de cette page, et la même page dans chaque langue -->
+          <link rel="canonical" href={canonique} />
+          {langues.map((l) => <link rel="alternate" hreflang={l} href={new URL(urlDansLangue(Astro.url, l), base).href} />)}
+          <link rel="alternate" hreflang="x-default" href={new URL(urlDansLangue(Astro.url, langueParDefaut), base).href} />
+        </>
+      )
+    }
+
+    <!-- L'aperçu affiché quand on partage le lien (LinkedIn, WhatsApp, Discord…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wendy Asmatico" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={imagePartage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={titre} />
+    <meta property="og:locale" content={localeOG[langue]} />
+    {langues.filter((l) => l !== langue).map((l) => <meta property="og:locale:alternate" content={localeOG[l]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {accueil && <script type="application/ld+json" set:html={JSON.stringify(personne)} />}
+
     <slot name="head" />
-    <title>{titre}</title>
   </head>
   <body>
+    <!-- Lien d'évitement : au clavier, la première touche Tab permet de sauter directement au contenu -->
+    <a
+      href="#contenu"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-lune focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-nuit"
+    >
+      {t.header.allerAuContenu}
+    </a>
     <CielEtoile />
     <slot />
   </body>

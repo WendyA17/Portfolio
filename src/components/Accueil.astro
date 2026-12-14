@@ -23,11 +23,11 @@ const sections = ['accueil', 'histoire', 'competences', 'projets', 'etude', 'par
 const total = sections.length;
 ---
 
-<Layout langue={langue} snap>
+<Layout langue={langue} snap accueil>
   <Header langue={langue} />
   <NavigationLunaire langue={langue} sections={sections} />
 
-  <main>
+  <main id="contenu">
     <Ouverture langue={langue} numero={1} total={total} />
     <Histoire langue={langue} numero={2} total={total} />
     <Competences langue={langue} numero={3} total={total} />

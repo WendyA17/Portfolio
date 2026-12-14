@@ -11,13 +11,13 @@ lien: https://u-need-7etm.vercel.app
 ordre: 2
 ---
 
-## Le projet
+### Le projet
 
 Concevoir et développer une application web full-stack d’économie solidaire,
 permettant à une communauté d’utilisateurs d’échanger des services et des talents
 sans argent, grâce à un système de monnaie virtuelle : les U-Coins.
 
-## Les technologies
+### Les technologies
 
 - **Front-end** : l’interface est développée avec React.
 - **Back-end** : Node.js et Express portent toute la logique métier.

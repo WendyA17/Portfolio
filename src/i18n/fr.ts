@@ -5,10 +5,11 @@
 // ─────────────────────────────────────────────────────────────
 const fr = {
   meta: {
-    titre: 'Wendy Asmatico — Développeuse web créative',
-    description: 'Portfolio de Wendy Asmatico, développeuse web créative et architecte frontend.',
+    titre: 'Wendy Asmatico — Développeuse web full-stack à Marseille',
+    description: 'Portfolio de Wendy Asmatico, développeuse web full-stack à Marseille : sites sur mesure en React, Astro, WordPress et Shopify, du design à la mise en ligne.',
   },
   header: {
+    allerAuContenu: 'Aller au contenu',
     accueil: 'Wendy Asmatico, retour à l’accueil',
     collaborer: 'Collaborer',
     choixLangue: 'Choisir la langue',

@@ -43,7 +43,7 @@ const lunes = sections.map((id, index) => ({
           >
             <!-- Étiquette qui apparaît au survol ou au clavier -->
             <span class="pointer-events-none absolute right-full mr-3 rounded-lg border border-bordure bg-surface-haute/95 px-3 py-1.5 text-xs whitespace-nowrap text-lune opacity-0 shadow-flottant transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-              <span class="mr-1.5 font-serif text-sm text-lavande-claire italic">{l.numero}</span>
+              <span aria-hidden="true" class="mr-1.5 font-serif text-sm text-lavande-claire italic">{l.numero}</span>
               {l.titre}
               <span class="sr-only"> — {l.lune}</span>
             </span>

@@ -8,11 +8,10 @@ import Layout from '../layouts/Layout.astro';
 import Lune from '../components/Lune.astro';
 ---
 
-<Layout langue="fr" titre="Page introuvable — Wendy Asmatico">
-  <!-- Les moteurs de recherche ne doivent pas indexer cette page -->
-  <meta slot="head" name="robots" content="noindex" />
+<!-- noindex : les moteurs de recherche ne doivent pas indexer cette page -->
+<Layout langue="fr" titre="Page introuvable — Wendy Asmatico" noindex>
 
-  <main class="flex min-h-dvh flex-col items-center justify-center gap-8 px-5 py-16 text-center">
+  <main id="contenu" class="flex min-h-dvh flex-col items-center justify-center gap-8 px-5 py-16 text-center">
     <!-- « 404 », dont le 0 est une pleine lune perdue dans le ciel -->
     <div role="img" aria-label="404" class="flex items-center gap-3 font-serif text-[7rem] leading-none font-medium text-lune lining-nums md:gap-5 md:text-[11rem]">
       <span aria-hidden="true">4</span>
