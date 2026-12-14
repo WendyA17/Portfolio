@@ -10,3 +10,11 @@
  * Les textes se trouvent dans fr.ts et en.ts (bloc « statut »).
  */
 export const statut: 'disponible' | 'enPoste' | 'masque' = 'enPoste';
+
+/** Tes liens, utilisés dans la section Contact (et ailleurs si besoin) */
+export const liens = {
+  email: 'Wendyasmatico@hotmail.fr',
+  linkedin: 'https://www.linkedin.com/in/wendyasmatico/',
+  github: 'https://github.com/WendyA17',
+  cv: '/cv-wendy-asmatico.pdf',
+};
