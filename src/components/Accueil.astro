@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import NavigationLunaire from '../components/NavigationLunaire.astro';
+import Ouverture from '../components/section/Ouverture.astro';
+import Histoire from '../components/section/Histoire.astro';
+import Competences from '../components/section/Competences.astro';
+import Projets from '../components/section/Projets.astro';
+import FicheProjet from '../components/section/FicheProjet.astro';
+import Parcours from '../components/section/Parcours.astro';
+import Contact from '../components/section/Contact.astro';
+import Fin from '../components/section/Fin.astro';
+import type { Langue } from '../i18n/utils';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+
+// Les 8 phases du cycle, dans l'ordre
+const sections = ['accueil', 'histoire', 'competences', 'projets', 'etude', 'parcours', 'contact', 'fin'] as const;
+const total = sections.length;
+---
+
+<Layout langue={langue} snap>
+  <Header langue={langue} />
+  <NavigationLunaire langue={langue} sections={sections} />
+
+  <main>
+    <Ouverture langue={langue} numero={1} total={total} />
+    <Histoire langue={langue} numero={2} total={total} />
+    <Competences langue={langue} numero={3} total={total} />
+    <Projets langue={langue} numero={4} total={total} />
+    <FicheProjet langue={langue} numero={5} total={total} />
+    <Parcours langue={langue} numero={6} total={total} />
+    <Contact langue={langue} numero={7} total={total} />
+    <Fin langue={langue} numero={8} total={total} />
+  </main>
+</Layout>

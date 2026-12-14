@@ -1,0 +1,57 @@
+---
+// ─────────────────────────────────────────────────────────────
+// Phase 08 · Dernier croissant — « Fin du cycle »
+// Une conclusion courte : la lune qui s'efface, un remerciement,
+// un bouton pour revenir au début du cycle, et le pied de page.
+// ─────────────────────────────────────────────────────────────
+import Phase from '../Phase.astro';
+import Lune from '../Lune.astro';
+import { liens } from '../../config';
+import { traductions, type Langue } from '../../i18n/utils';
+
+interface Props {
+  langue: Langue;
+  numero: number;
+  total: number;
+}
+
+const { langue, numero, total } = Astro.props;
+const t = traductions(langue);
+const f = t.fin;
+const annee = new Date().getFullYear(); // se met à jour toute seule à chaque build
+---
+
+<Phase id="fin" numero={numero} total={total} lune={t.phases.fin.lune} titre={t.phases.fin.titre}>
+  <div class="flex max-w-3xl flex-col items-center gap-7 court:gap-4">
+    <!-- Le dernier croissant, qui s'efface en contre-jour -->
+    <Lune phase={0.88} class="size-32 md:size-44 court:size-24 court:md:size-32" eclat={0.85} contreJour={1.1} />
+
+    <h2 class="font-serif text-4xl leading-[1.1] font-medium tracking-tight text-balance md:text-6xl court:md:text-5xl">
+      {f.titre}
+    </h2>
+
+    <p class="max-w-2xl font-serif text-xl leading-relaxed text-lavande-claire italic md:text-2xl court:md:text-xl">
+      {f.citation}
+    </p>
+
+    <!-- Retour au début du cycle -->
+    <a
+      href="#accueil"
+      class="group mt-2 flex items-center gap-3 rounded-full bg-lavande px-7 py-3.5 text-sm font-semibold tracking-wider text-lune uppercase shadow-astre transition-[background-color,box-shadow] duration-300 hover:bg-lavande-vive hover:shadow-[0_0_24px_rgba(120,97,143,0.6)]"
+    >
+      {f.retour}
+      <svg class="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 19V5m-6 6 6-6 6 6"></path>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Le pied de page, en bas à droite de la section -->
+  <footer slot="bas" class="flex flex-wrap items-center justify-start gap-x-4 max-sm:w-full sm:justify-end gap-y-1 text-[0.7rem] tracking-wider normal-case">
+    <span>© {annee} Wendy Asmatico</span>
+    <a href={f.lienMentions} class="underline-offset-4 transition-colors hover:text-lune hover:underline">{f.mentions}</a>
+    <a href={liens.linkedin} target="_blank" rel="noopener" class="transition-colors hover:text-lune">LinkedIn</a>
+    <a href={liens.github} target="_blank" rel="noopener" class="transition-colors hover:text-lune">GitHub</a>
+    <span class="basis-full opacity-75 sm:text-right">{f.credits} · {f.fabrication}</span>
+  </footer>
+</Phase>

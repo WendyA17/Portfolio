@@ -1,0 +1,147 @@
+---
+// ─────────────────────────────────────────────────────────────
+// La page « Mentions légales », écrite une seule fois pour les deux langues.
+// src/pages/mentions-legales.astro l'affiche en français,
+// src/pages/en/mentions-legales.astro en anglais.
+//
+// Le texte est long et ne sert qu'ici : il est rangé dans ce fichier
+// plutôt que dans fr.ts / en.ts. Tes coordonnées et celles de
+// l'hébergeur viennent de src/config.ts.
+// ─────────────────────────────────────────────────────────────
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Lune from '../components/Lune.astro';
+import { liens, hebergeur } from '../config';
+import type { Langue } from '../i18n/utils';
+
+interface Props {
+  langue: Langue;
+}
+
+const { langue } = Astro.props;
+const accueil = langue === 'en' ? '/en/' : '/';
+const miseAJour = new Intl.DateTimeFormat(langue, { dateStyle: 'long' }).format(new Date());
+
+const textes = {
+  fr: {
+    titreOnglet: 'Mentions légales — Wendy Asmatico',
+    journal: 'Journal d’observation · Annexe',
+    titre: 'Mentions légales',
+    miseAJour: `Dernière mise à jour : ${miseAJour}`,
+    retour: 'Retour à l’accueil',
+    sections: [
+      {
+        titre: 'Éditrice du site',
+        lignes: [
+          'Ce site est le portfolio personnel de Wendy Asmatico, développeuse web, basée à Marseille.',
+          `Contact : ${liens.email}`,
+          'Directrice de la publication : Wendy Asmatico.',
+        ],
+      },
+      {
+        titre: 'Hébergement',
+        lignes: [`${hebergeur.nom}`, hebergeur.adresse, hebergeur.site],
+      },
+      {
+        titre: 'Propriété intellectuelle',
+        lignes: [
+          'Les textes, le design, le logo et le code de ce site sont la propriété de Wendy Asmatico, sauf mention contraire. Toute reproduction sans autorisation est interdite.',
+          'Les projets présentés appartiennent à leurs commanditaires respectifs et sont montrés à titre de portfolio.',
+          'L’avatar a été créé avec Picrew, à partir du générateur de makowka. Les polices Cormorant Garamond, Inter et Caveat sont distribuées sous licence libre (SIL Open Font License).',
+        ],
+      },
+      {
+        titre: 'Données personnelles',
+        lignes: [
+          'Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Aucune donnée n’est collectée lors de votre visite.',
+          'Si vous m’écrivez par e-mail, votre adresse et votre message servent uniquement à vous répondre et ne sont jamais transmis à des tiers.',
+          `Conformément au RGPD, vous pouvez demander à tout moment l’accès à vos données ou leur suppression en écrivant à ${liens.email}.`,
+        ],
+      },
+    ],
+  },
+  en: {
+    titreOnglet: 'Legal notice — Wendy Asmatico',
+    journal: 'Observation log · Appendix',
+    titre: 'Legal notice',
+    miseAJour: `Last updated: ${miseAJour}`,
+    retour: 'Back to home',
+    sections: [
+      {
+        titre: 'Publisher',
+        lignes: [
+          'This website is the personal portfolio of Wendy Asmatico, web developer, based in Marseille, France.',
+          `Contact: ${liens.email}`,
+          'Publication director: Wendy Asmatico.',
+        ],
+      },
+      {
+        titre: 'Hosting',
+        lignes: [`${hebergeur.nom}`, hebergeur.adresse.replace('États-Unis', 'United States'), hebergeur.site],
+      },
+      {
+        titre: 'Intellectual property',
+        lignes: [
+          'The texts, design, logo and code of this website belong to Wendy Asmatico unless stated otherwise. Any reproduction without permission is prohibited.',
+          'The projects shown belong to their respective owners and are presented as part of a portfolio.',
+          'The avatar was made with Picrew, using makowka’s generator. The Cormorant Garamond, Inter and Caveat fonts are distributed under a free licence (SIL Open Font License).',
+        ],
+      },
+      {
+        titre: 'Personal data',
+        lignes: [
+          'This website sets no cookies and uses no analytics tools. No data is collected when you visit.',
+          'If you email me, your address and message are only used to reply to you and are never shared with third parties.',
+          `Under the GDPR, you can ask at any time to access or delete your data by writing to ${liens.email}.`,
+        ],
+      },
+    ],
+  },
+};
+
+const t = textes[langue];
+---
+
+<Layout langue={langue} titre={t.titreOnglet}>
+  <Header langue={langue} />
+
+  <main class="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-10 px-5 pt-32 pb-20 md:px-12">
+    <!-- En-tête -->
+    <div class="flex flex-col gap-5">
+      <div class="flex items-center gap-4">
+        <Lune phase={0.5} class="size-12" eclat={0.8} anime={false} />
+        <p class="text-xs font-medium tracking-[0.24em] text-argent uppercase">{t.journal}</p>
+      </div>
+      <h1 class="font-serif text-5xl leading-none font-medium tracking-tight md:text-6xl">{t.titre}</h1>
+      <p class="text-sm text-lavande-claire">{t.miseAJour}</p>
+    </div>
+
+    <!-- Les rubriques -->
+    <div class="relative rounded border border-or/40 bg-surface/80 px-6 py-8 shadow-flottant md:px-10">
+      <span aria-hidden="true" class="absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-2 bg-[#e6dcc4]/80"></span>
+      <div class="flex flex-col gap-8">
+        {
+          t.sections.map((section) => (
+            <section class="flex flex-col gap-2">
+              <h2 class="flex items-center gap-2.5 font-serif text-2xl font-medium text-lune">
+                <span aria-hidden="true" class="text-base text-or">✦</span>
+                {section.titre}
+              </h2>
+              {section.lignes.map((ligne) => (
+                <p class="leading-relaxed text-argent">{ligne}</p>
+              ))}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+
+    <a
+      href={accueil}
+      class="group flex w-fit items-center gap-2 text-xs font-semibold tracking-[0.2em] text-lavande-claire uppercase transition-colors hover:text-lune"
+    >
+      <span aria-hidden="true" class="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+      {t.retour}
+    </a>
+  </main>
+</Layout>

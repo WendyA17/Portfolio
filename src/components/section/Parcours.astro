@@ -1,0 +1,183 @@
+---
+// ─────────────────────────────────────────────────────────────
+// Phase 06 · Gibbeuse décroissante — « Mon parcours »
+// Une frise en arc : une lune par étape, du fin croissant
+// (la plus ancienne) à la pleine lune (aujourd'hui).
+// Au clic, au survol ou au clavier, la page de carnet
+// affiche le détail de l'étape choisie.
+// Les étapes sont dans fr.ts / en.ts (bloc « parcours »).
+// ─────────────────────────────────────────────────────────────
+import Phase from '../Phase.astro';
+import Lune from '../Lune.astro';
+import { traductions, type Langue } from '../../i18n/utils';
+
+interface Props {
+  langue: Langue;
+  numero: number;
+  total: number;
+}
+
+const { langue, numero, total } = Astro.props;
+const t = traductions(langue);
+const pc = t.parcours;
+const numeroAffiche = String(numero).padStart(2, '0');
+const etapes = pc.etapes;
+const derniere = etapes.length - 1;
+
+// ── L'arc : une courbe dans un rectangle de 1184 × 300 ──
+const L = 1184;
+const H = 215;
+const courbe = { p0: [20, 172], p1: [360, 95], p2: [760, 54], p3: [1150, 48] };
+function surCourbe(t: number) {
+  const u = 1 - t;
+  const coord = (i: 0 | 1) =>
+    u ** 3 * courbe.p0[i] + 3 * u ** 2 * t * courbe.p1[i] + 3 * u * t ** 2 * courbe.p2[i] + t ** 3 * courbe.p3[i];
+  return { x: coord(0), y: coord(1) };
+}
+const chemin = `M${courbe.p0} C ${courbe.p1}, ${courbe.p2}, ${courbe.p3}`;
+
+const points = etapes.map((etape, i) => {
+  const avancee = etapes.length === 1 ? 1 : i / derniere; // 0 → 1
+  const { x, y } = surCourbe(0.04 + avancee * 0.94);
+  return {
+    ...etape,
+    gauche: (x / L) * 100,
+    haut: (y / H) * 100,
+    phase: 0.06 + avancee * 0.44,          // du fin croissant à la pleine lune
+    taille: 2.25 + avancee * 1.75,         // de 2.25 à 4 rem
+  };
+});
+---
+
+<Phase id="parcours" numero={numero} total={total} lune={t.phases.parcours.lune} titre={t.phases.parcours.titre}>
+  <div class="flex w-full max-w-6xl flex-col gap-4 text-left court:gap-2">
+
+    <!-- En-tête : journal et titre -->
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div class="flex flex-col gap-5 court:gap-3">
+        <div class="flex items-center gap-5">
+          <Lune phase={0.625} class="size-14 court:size-12" eclat={0.9} contreJour={0.2} />
+          <p class="flex flex-col gap-1">
+            <span class="text-xs font-medium tracking-[0.24em] text-argent uppercase">{pc.journal}</span>
+            <span class="font-serif text-2xl text-lune italic">Phase {numeroAffiche} — {t.phases.parcours.lune}</span>
+          </p>
+        </div>
+        <h2 class="font-serif text-4xl leading-none font-medium tracking-tight md:text-6xl court:md:text-5xl">{pc.titre}</h2>
+      </div>
+    </div>
+
+    <!-- La frise : un arc sur grand écran, une liste sur mobile -->
+    <div class="relative md:aspect-[1184/215] court:md:aspect-[1184/190]">
+      <svg viewBox={`0 0 ${L} ${H}`} class="absolute inset-0 hidden size-full overflow-visible md:block" aria-hidden="true">
+        <path d={chemin} fill="none" stroke="#b8a9cb" stroke-width="1" stroke-dasharray="3 6" opacity="0.6"></path>
+      </svg>
+
+      <ul role="list" aria-label={pc.choisir} class="flex flex-col gap-3 md:block">
+        {
+          points.map((point, i) => (
+            <li class="md:absolute md:-translate-1/2" style={`left:${point.gauche}%;top:${point.haut}%`}>
+              <button
+                type="button"
+                data-etape-bouton={i}
+                aria-pressed={i === derniere ? 'true' : 'false'}
+                aria-controls={`etape-${i}`}
+                class="group/lune flex w-full items-center gap-4 rounded-xl p-1 text-left md:w-auto md:flex-col md:gap-0 md:text-center"
+              >
+                <!-- L'année, écrite à la main -->
+                <span class="font-manuscrite text-2xl leading-none text-lavande-claire transition-colors group-hover/lune:text-argent group-aria-pressed/lune:text-or max-md:order-2 max-md:w-12 md:mb-2 md:-rotate-6">
+                  {point.annee}
+                </span>
+                <!-- La lune -->
+                <span
+                  class="relative rounded-full transition-transform duration-500 group-hover/lune:scale-110 group-aria-pressed/lune:scale-110 group-aria-pressed/lune:shadow-[0_0_0_1px_rgba(244,223,160,0.6),0_0_22px_rgba(244,223,160,0.35)] max-md:order-1"
+                  style={`width:${point.taille}rem;height:${point.taille}rem`}
+                >
+                  <Lune phase={point.phase} class="size-full" eclat={i === derniere ? 1 : 0.6} anime={i === derniere} contreJour={0.4} />
+                </span>
+                <!-- L'intitulé -->
+                <span class="font-serif text-lg leading-tight font-medium text-argent transition-colors group-hover/lune:text-lune group-aria-pressed/lune:text-lune max-md:order-3 md:mt-2 md:w-44 md:text-xl">
+                  {point.titre.replaceAll('-', '\u2011')}
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- La page de carnet : le détail de l'étape choisie -->
+    <div class="relative mx-auto w-full max-w-3xl">
+      <span aria-hidden="true" class="absolute -top-2.5 left-1/2 z-10 h-5 w-20 -translate-x-1/2 -rotate-2 bg-[#e6dcc4]/80"></span>
+      {
+        etapes.map((etape, i) => (
+          <article
+            id={`etape-${i}`}
+            data-etape-page={i}
+            data-masque={i === derniere ? undefined : ''}
+            aria-live="polite"
+            class="relative rounded border border-or/40 bg-[repeating-linear-gradient(0deg,rgba(37,32,57,0.92)_0_31px,rgba(73,54,95,0.45)_31px_32px)] px-6 py-4 shadow-flottant data-masque:hidden md:px-8 court:py-3"
+          >
+            <p class="text-xs tracking-[0.2em] text-lavande-claire uppercase">{etape.dates}</p>
+            <h3 class="mt-1.5 font-serif text-3xl leading-tight font-medium text-lune court:text-2xl">{etape.titre}</h3>
+            <p class="mt-0.5 text-sm text-argent md:text-base">{etape.lieu}</p>
+            <p class="mt-2 text-sm leading-relaxed text-argent md:text-base court:mt-1.5 court:md:text-sm">{etape.description}</p>
+            {etape.details.length > 0 && (
+              <dl class="mt-2 grid gap-x-5 gap-y-1 text-sm text-argent sm:grid-cols-[auto_1fr] court:mt-1.5">
+                {etape.details.map((d) => (
+                  <>
+                    <dt class="pt-0.5 text-[0.7rem] tracking-[0.2em] text-lavande-claire uppercase">{d.label}</dt>
+                    <dd>{d.texte}</dd>
+                  </>
+                ))}
+              </dl>
+            )}
+            {i === derniere && (
+              <span aria-hidden="true" class="absolute top-4 right-6 rotate-3 font-manuscrite text-2xl text-or max-sm:hidden">
+                {pc.aujourdhui}
+              </span>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+  <!-- En bas à droite : le CV -->
+  <a
+    slot="bas"
+        href="/cv-wendy-asmatico.pdf"
+        download
+        class="flex items-center gap-2.5 rounded-full border border-lavande px-5 py-2 text-xs font-semibold whitespace-nowrap tracking-normal text-lune normal-case transition-colors hover:bg-lavande"
+      >
+        {pc.cv}
+        <span class="text-xs font-normal text-lavande-claire max-sm:hidden">({pc.cvFichier})</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+</Phase>
+
+<!-- Sans JavaScript, toutes les étapes s'affichent les unes sous les autres -->
+<noscript>
+  <style>
+    [data-etape-page][data-masque] { display: block !important; margin-top: 1rem; }
+  </style>
+</noscript>
+
+<script>
+  const boutons = document.querySelectorAll<HTMLButtonElement>('[data-etape-bouton]');
+  const pages = document.querySelectorAll<HTMLElement>('[data-etape-page]');
+
+  // Affiche l'étape choisie et met sa lune en avant
+  function choisir(index: string) {
+    boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.etapeBouton === index)));
+    pages.forEach((p) => p.toggleAttribute('data-masque', p.dataset.etapePage !== index));
+  }
+
+  boutons.forEach((bouton) => {
+    const index = bouton.dataset.etapeBouton ?? '';
+    bouton.addEventListener('click', () => choisir(index));
+    bouton.addEventListener('focus', () => choisir(index));
+    // Au survol, seulement avec une souris (pas au toucher)
+    bouton.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') choisir(index);
+    });
+  });
+</script>

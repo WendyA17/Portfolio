@@ -1,0 +1,51 @@
+---
+// ─────────────────────────────────────────────────────────────
+// La page 404 : affichée quand une adresse n'existe pas.
+// Astro en fabrique une seule pour tout le site, quelle que soit
+// la langue : elle parle donc français et anglais à la fois.
+// ─────────────────────────────────────────────────────────────
+import Layout from '../layouts/Layout.astro';
+import Lune from '../components/Lune.astro';
+---
+
+<Layout langue="fr" titre="Page introuvable — Wendy Asmatico">
+  <!-- Les moteurs de recherche ne doivent pas indexer cette page -->
+  <meta slot="head" name="robots" content="noindex" />
+
+  <main class="flex min-h-dvh flex-col items-center justify-center gap-8 px-5 py-16 text-center">
+    <!-- « 404 », dont le 0 est une pleine lune perdue dans le ciel -->
+    <div role="img" aria-label="404" class="flex items-center gap-3 font-serif text-[7rem] leading-none font-medium text-lune lining-nums md:gap-5 md:text-[11rem]">
+      <span aria-hidden="true">4</span>
+      <Lune phase={0.5} class="size-24 md:size-36" eclat={1.2} />
+      <span aria-hidden="true">4</span>
+    </div>
+
+    <div class="flex max-w-xl flex-col gap-3">
+      <h1 class="font-serif text-4xl leading-tight font-medium tracking-tight text-balance md:text-5xl">
+        Cette page s’est perdue dans le ciel.
+      </h1>
+      <p class="text-base text-lavande-claire md:text-lg">
+        Elle a peut-être changé d’orbite, ou n’a jamais existé.
+      </p>
+      <p class="font-serif text-xl text-argent italic" lang="en">This page got lost in space.</p>
+    </div>
+
+    <p class="-rotate-3 font-manuscrite text-2xl text-or">observation impossible ✦</p>
+
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a
+        href="/"
+        class="rounded-full bg-lavande px-7 py-3.5 text-sm font-semibold tracking-wider text-lune uppercase shadow-astre transition-colors hover:bg-lavande-vive"
+      >
+        Retour à l’accueil
+      </a>
+      <a
+        href="/en/"
+        lang="en"
+        class="rounded-full border border-bordure px-7 py-3.5 text-sm font-medium tracking-wider text-lavande-claire uppercase transition-colors hover:border-lavande hover:text-lune"
+      >
+        Back to home
+      </a>
+    </div>
+  </main>
+</Layout>
