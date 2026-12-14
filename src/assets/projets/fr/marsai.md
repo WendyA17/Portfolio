@@ -1,10 +1,10 @@
 ---
 titre: MarsAI Festival
 categorie: site
-type: Projet de formation      # ⚠️ à vérifier : Projet client, Projet de formation, Projet en équipe…
-annee: 2026                    # ⚠️ à vérifier
+type: Projet client, en équipe     
+annee: 2026                
 description: "Une plateforme web pour un festival de films créés par IA, qui réunit spectateurs, cinéastes et équipe d’organisation."
-role: Développement full-stack # ⚠️ à préciser si c’était un projet en équipe
+role: Développement full-stack
 technos: [React, Node.js, Express, MySQL]
 couverture: ../../../assets/projets/marsai.png
 lien: https://marsai.aleca.dev
