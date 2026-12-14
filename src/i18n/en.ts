@@ -92,6 +92,8 @@ histoire: {
     voirFiche: 'See details',
     voirSite: 'Visit the site',
     nouvelOnglet: 'opens in a new tab',
+    defilerGauche: 'Previous projects',
+    defilerDroite: 'Next projects',
   },
   fiche: {
     journal: 'Observation log',
@@ -107,8 +109,9 @@ histoire: {
     suivant: 'Next project',
     images: 'Project images',
     afficherImage: 'Show image',
+    observe: 'observed in',
+    plaque: 'Plate',
   },
-  // À coller dans src/i18n/en.ts, juste avant « navigation: { »
   parcours: {
     journal: 'Observation log',
     titre: 'My journey',

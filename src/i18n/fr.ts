@@ -95,6 +95,8 @@ histoire: {
     voirFiche: 'Voir la fiche',
     voirSite: 'Voir le site',
     nouvelOnglet: 'ouvre un nouvel onglet',
+    defilerGauche: 'Projets précédents',
+    defilerDroite: 'Projets suivants',
   },
   fiche: {
     journal: 'Journal d’observation',
@@ -110,6 +112,8 @@ histoire: {
     images: 'Images du projet',
     afficherImage: 'Afficher l’image',
     voirFiche: 'Voir la fiche',
+    observe: 'observé en',
+    plaque: 'Plaque',
   },
   parcours: {
     journal: 'Journal d’observation',
