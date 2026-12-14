@@ -98,7 +98,7 @@ const inclinaison = numero % 2 === 0 ? 'rotate-2' : '-rotate-3';
     </div>
 
     <!-- ── Dos de la carte ── -->
-    <div class="absolute inset-0 flex rotate-y-180 flex-col items-center gap-2 overflow-hidden rounded-2xl border border-argent/70 bg-linear-to-b from-[#2a2142] to-[#1a1629] px-4 pt-5 pb-4 text-center opacity-0 shadow-[0_0_34px_rgba(120,97,143,0.55)] backface-hidden transition-opacity delay-140 duration-0 group-hover/carte:opacity-100 group-focus-within/carte:opacity-100 group-data-retournee/carte:opacity-100 *:shrink-0">
+    <div class="absolute inset-0 flex rotate-y-180 flex-col items-center gap-2 overflow-hidden rounded-2xl border border-argent/70 bg-linear-to-b from-[#2a2142] to-[#1a1629] px-4 pt-5 pb-4 text-center opacity-0 shadow-[0_0_34px_rgba(120,97,143,0.55)] outline-offset-4 outline-or group-has-[[data-retourner]:focus-visible]/carte:outline-2 backface-hidden transition-opacity delay-140 duration-0 group-hover/carte:opacity-100 group-focus-within/carte:opacity-100 group-data-retournee/carte:opacity-100 *:shrink-0">
       <span aria-hidden="true" class="pointer-events-none absolute inset-[7px] rounded-[10px] border border-or/30"></span>
       <p class="font-serif text-xl leading-tight font-medium text-lune">{p.titre}</p>
       <p class="text-[0.6rem] tracking-[0.14em] text-lavande-claire uppercase">{p.type} · {p.annee}</p>

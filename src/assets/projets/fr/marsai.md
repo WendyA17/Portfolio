@@ -11,13 +11,13 @@ lien: https://marsai.aleca.dev
 ordre: 1
 ---
 
-## Le projet
+### Le projet
 
 Concevoir et développer une plateforme web centralisée pour un festival de films,
 capable de gérer à la fois l’expérience des spectateurs, les besoins des cinéastes
 et la gestion interne de l’événement.
 
-## Les technologies
+### Les technologies
 
 - **Front-end** : l’interface est développée avec React.
 - **Back-end** : Node.js et Express portent toute la logique métier.

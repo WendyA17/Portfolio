@@ -11,13 +11,13 @@ lien: https://simcreations.fr
 ordre: 3
 ---
 
-## The project
+### The project
 
 A website for The Sims 4 players looking for inspiration. Wheels, generators and
 other tools suggest ideas and challenges that shape the way you play and accompany
 every game.
 
-## Technologies
+### Technologies
 
 - **Front-end**: the interface is built with React.
 - **Back-end**: Node.js and Express power all the business logic.

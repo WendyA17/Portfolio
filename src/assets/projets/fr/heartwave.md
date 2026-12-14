@@ -10,7 +10,7 @@ couverture: ../../../assets/projets/heartwave.png
 ordre: 5
 ---
 
-## Le projet
+### Le projet
 
 Un visuel pour annoncer « Heartwave », un événement d’un mois organisé sur un serveur
 Discord. Chaque thème du programme est présenté comme une ligne de ticket de caisse,
