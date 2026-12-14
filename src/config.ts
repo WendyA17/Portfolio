@@ -3,7 +3,7 @@
 // ─────────────────────────────────────────────────────────────
 
 /**
- * Ta situation professionnelle, affichée en haut de l'accueil :
+ * La situation professionnelle, affichée en haut de l'accueil :
  * - 'disponible' : point vert qui pulse, « Disponible »
  * - 'enPoste'    : point lavande, « En poste · ouverte aux échanges »
  * - 'masque'     : rien n'est affiché
@@ -11,10 +11,16 @@
  */
 export const statut: 'disponible' | 'enPoste' | 'masque' = 'enPoste';
 
-/** Tes liens, utilisés dans la section Contact (et ailleurs si besoin) */
 export const liens = {
   email: 'Wendyasmatico@hotmail.fr',
   linkedin: 'https://www.linkedin.com/in/wendyasmatico/',
   github: 'https://github.com/WendyA17',
   cv: '/cv-wendy-asmatico.pdf',
+};
+
+
+export const hebergeur = {
+  nom: 'Vercel Inc.',
+  adresse: '440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis',
+  site: 'https://vercel.com',
 };
