@@ -1,10 +1,10 @@
 ---
 titre: SimCreations
 categorie: site
-type: Projet personnel         # ⚠️ à vérifier
-annee: 2026                    # ⚠️ à vérifier
+type: Projet personnel         
+annee: 2026                   
 description: "Un site pour les joueurs des Sims 4 qui veulent de l’inspiration : roues, générateurs et outils pour pimenter leurs parties."
-role: Design + développement full-stack # ⚠️ à vérifier
+role: Design + développement full-stack
 technos: [React, Node.js, Express, MySQL]
 couverture: ../../../assets/projets/simcreations.png
 lien: https://simcreations.fr
